@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module's owner: the Active Object that finds the module and drives its radio and GNSS"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"
@@ -22,5 +22,5 @@ targets:
 ## manifest.
 dependencies:
   idf: ">=6.1"
-  kodediy/mesh_drv: {version: "==0.1.0", override_path: "../mesh_drv"}
-  kodediy/mesh_bsp: {version: "==0.1.0", override_path: "../mesh_bsp"}
+  kodediy/mesh_drv: {version: "==0.1.1", override_path: "../mesh_drv"}
+  kodediy/mesh_bsp: {version: "==0.1.1", override_path: "../mesh_bsp"}

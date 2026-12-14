@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module's drivers: the LR2021 over SPI, LoRa's arithmetic, the GNSS over UART and its NMEA, the fingerprint's pins"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"
@@ -21,4 +21,4 @@ targets:
 ## mesh's manifest.
 dependencies:
   idf: ">=6.1"
-  kodediy/mesh_bsp: {version: "==0.1.0", override_path: "../mesh_bsp"}
+  kodediy/mesh_bsp: {version: "==0.1.1", override_path: "../mesh_bsp"}

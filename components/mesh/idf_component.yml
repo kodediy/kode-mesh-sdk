@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module for Kode Dot apps: the standard layer, mesh.h, and the one dependency an app names"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"
@@ -39,7 +39,7 @@ examples:
 ## checks that every place agrees).
 dependencies:
   idf: ">=6.1"
-  kodediy/mesh_sys: {version: "==0.1.0", override_path: "../mesh_sys"}
-  kodediy/mesh_aos: {version: "==0.1.0", override_path: "../mesh_aos"}
-  kodediy/mesh_drv: {version: "==0.1.0", override_path: "../mesh_drv"}
-  kodediy/mesh_bsp: {version: "==0.1.0", override_path: "../mesh_bsp"}
+  kodediy/mesh_sys: {version: "==0.1.1", override_path: "../mesh_sys"}
+  kodediy/mesh_aos: {version: "==0.1.1", override_path: "../mesh_aos"}
+  kodediy/mesh_drv: {version: "==0.1.1", override_path: "../mesh_drv"}
+  kodediy/mesh_bsp: {version: "==0.1.1", override_path: "../mesh_bsp"}

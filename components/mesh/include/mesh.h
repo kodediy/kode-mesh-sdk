@@ -220,7 +220,7 @@ extern "C" {
 
 #define MESH_VERSION_MAJOR 0U /**< Major version of the Mesh SDK. */
 #define MESH_VERSION_MINOR 1U /**< Minor version of the Mesh SDK. */
-#define MESH_VERSION_PATCH 0U /**< Patch version of the Mesh SDK. */
+#define MESH_VERSION_PATCH 1U /**< Patch version of the Mesh SDK. */
 
 /* ---- Why a call was refused ------------------------------------------------------ */
 
