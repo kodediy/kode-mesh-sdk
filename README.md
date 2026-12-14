@@ -79,7 +79,7 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/mesh:
     git: https://github.com/kodediy/kode-mesh-sdk.git
     path: components/mesh

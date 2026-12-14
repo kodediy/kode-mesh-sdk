@@ -26,7 +26,7 @@
 #      MESH_VERSION_MAJOR, _MINOR and _PATCH in mesh.h, and `version: vX.Y.Z`
 #      under kodediy/mesh in the README's yaml block. A release moves them all.
 #
-# Today the pin is kode-sdk's release v0.1.5.
+# Today the pin is kode-sdk's release v0.1.6.
 #
 #   usage: tools/check_example_pins.sh
 #   exit:  0 the pins agree and are pins and the SDK has one version, 1 otherwise

@@ -17,7 +17,7 @@ targets:
 
 ## kode-sdk is not pinned here: the app pins it, and kodediy/kode brings
 ## kode_sys, kdefs and klog with it at the release the app chose (this tree is
-## built against v0.1.5). Siblings as in mesh's manifest.
+## built against v0.1.6). Siblings as in mesh's manifest.
 dependencies:
   idf: ">=6.1"
   kodediy/mesh_aos: {version: "==0.1.0", override_path: "../mesh_aos"}

@@ -1,11 +1,11 @@
-## kode-sdk at its release v0.1.5, as an app for kodeOS pins it, and this
+## kode-sdk at its release v0.1.6, as an app for kodeOS pins it, and this
 ## tree's own components by path: the target build checks the code in the
 ## checkout, never a tag.
 dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/mesh:
     override_path: "../../../components/mesh"
   kodediy/mesh_sys:

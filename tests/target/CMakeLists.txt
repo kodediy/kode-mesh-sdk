@@ -1,5 +1,5 @@
 # The SDK compiled for the chip, the way an app compiles it: against the
-# kode-sdk release main/idf_component.yml pins (v0.1.5), and
+# kode-sdk release main/idf_component.yml pins (v0.1.6), and
 # with the Dot's settings from kbsp's sdkconfig.board. The CMake below is
 # kode-sdk's examples/expansion_io/CMakeLists.txt, whose comments say why it
 # configures twice on a clean checkout.

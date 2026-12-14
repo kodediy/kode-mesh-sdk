@@ -18,7 +18,7 @@ targets:
 ## kode-sdk's extended layer (kode_sys.h) and its QP/C (kqp.h), and this tree's
 ## drivers and board facts. kode-sdk is not pinned here: the app pins it, and
 ## kodediy/kode brings kode_sys, kqp, kdefs and klog with it at the release the
-## app chose (this tree is built against v0.1.5). Siblings as in mesh's
+## app chose (this tree is built against v0.1.6). Siblings as in mesh's
 ## manifest.
 dependencies:
   idf: ">=6.1"
