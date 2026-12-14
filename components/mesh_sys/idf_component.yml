@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module for Kode Dot apps: the extended layer, mesh_sys.h, whose calls never wait"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"
@@ -17,9 +17,9 @@ targets:
 
 ## kode-sdk is not pinned here: the app pins it, and kodediy/kode brings
 ## kode_sys, kdefs and klog with it at the release the app chose (this tree is
-## built against v0.1.5). Siblings as in mesh's manifest.
+## built against v0.1.6). Siblings as in mesh's manifest.
 dependencies:
   idf: ">=6.1"
-  kodediy/mesh_aos: {version: "==0.1.0", override_path: "../mesh_aos"}
-  kodediy/mesh_drv: {version: "==0.1.0", override_path: "../mesh_drv"}
-  kodediy/mesh_bsp: {version: "==0.1.0", override_path: "../mesh_bsp"}
+  kodediy/mesh_aos: {version: "==0.1.1", override_path: "../mesh_aos"}
+  kodediy/mesh_drv: {version: "==0.1.1", override_path: "../mesh_drv"}
+  kodediy/mesh_bsp: {version: "==0.1.1", override_path: "../mesh_bsp"}

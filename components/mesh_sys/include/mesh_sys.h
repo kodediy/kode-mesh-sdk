@@ -356,8 +356,10 @@ kode_status_t mesh_sys_radio_standby(void);
 kode_status_t mesh_sys_radio_receive(bool on);
 
 /**
- * @brief Listen for a time, then stop: MESH_LISTEN_ENDED_SIG when it is over, and each packet
- *        heard is MESH_PACKET_RECEIVED_SIG.
+ * @brief Listen for one packet, for a time at most, then stop: the packet heard is
+ *        MESH_PACKET_RECEIVED_SIG, and MESH_LISTEN_ENDED_SIG says the listen is over, right after
+ *        the packet or when the time is up with none. A packet that comes in bad ends it too. A
+ *        listen the app cuts short itself (a send, the receiver, a standby, a stop) ends with no signal.
  * @param ms How long, 1 to MESH_LISTEN_MS_MAX.
  * @return As the commands' rule above; KODE_DENIED also for @p ms out of range.
  */
@@ -564,9 +566,10 @@ bool mesh_sys_is_present(void);
 kode_status_t mesh_sys_status_read(mesh_status_t *out);
 
 /**
- * @brief The J3 position of the module's line at upright position @p pos.
+ * @brief The J3 pin of the module's line at upright position @p pos, as kode_sys_exp_*() names it
+ *        (see mesh_header_position()).
  * @param pos 1 to 14 (the header's position, upright).
- * @return The position; 0 while the module is not there or for @p pos out of range.
+ * @return The pin; 0 while the module is not there or for @p pos out of range.
  */
 uint8_t mesh_sys_header_position(uint8_t pos);
 

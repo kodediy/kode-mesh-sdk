@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module's owner: the Active Object that finds the module and drives its radio and GNSS"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"
@@ -18,9 +18,9 @@ targets:
 ## kode-sdk's extended layer (kode_sys.h) and its QP/C (kqp.h), and this tree's
 ## drivers and board facts. kode-sdk is not pinned here: the app pins it, and
 ## kodediy/kode brings kode_sys, kqp, kdefs and klog with it at the release the
-## app chose (this tree is built against v0.1.5). Siblings as in mesh's
+## app chose (this tree is built against v0.1.6). Siblings as in mesh's
 ## manifest.
 dependencies:
   idf: ">=6.1"
-  kodediy/mesh_drv: {version: "==0.1.0", override_path: "../mesh_drv"}
-  kodediy/mesh_bsp: {version: "==0.1.0", override_path: "../mesh_bsp"}
+  kodediy/mesh_drv: {version: "==0.1.1", override_path: "../mesh_drv"}
+  kodediy/mesh_bsp: {version: "==0.1.1", override_path: "../mesh_bsp"}

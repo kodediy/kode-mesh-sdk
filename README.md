@@ -79,11 +79,11 @@ dependencies:
   kodediy/kode:
     git: https://github.com/kodediy/kode-sdk.git
     path: components/kode
-    version: v0.1.5
+    version: v0.1.6
   kodediy/mesh:
     git: https://github.com/kodediy/kode-mesh-sdk.git
     path: components/mesh
-    version: v0.1.0
+    version: v0.1.1
 ```
 
 Add `mesh` to your component's `REQUIRES`; it brings `mesh_sys.h` with it. Copy `CMakeLists.txt` and `sdkconfig.defaults` from an example: they fetch the Dot's settings from kode-sdk, and they set `CONFIG_KODEOS_RADIO=y`, which lets the SDK switch the module's supply.
