@@ -87,7 +87,8 @@
 #define TICK_MS        MESH_AO_TICK_MS
 #define DT_MAX_MS      1000U
 #define RETRY_STEP_MS  10U      /* kode_retry's step: a full queue is asked again this often until the deadline */
-#define POS_SLOTS      (KODE_SYS_EXP_POS_MAX + 1U)
+#define J3_POSITIONS   14U
+#define POS_SLOTS      (J3_POSITIONS + 1U)
 #define SEND_SLOTS     2U       /* a payload in flight, and the next caller's */
 #define RX_SLOTS       4U
 #define TX_MARGIN_MS   200U     /* a send's chip timeout plus this, then tx_busy clears */
@@ -273,6 +274,29 @@ static uint8_t           s_ring_n;
 static const uint8_t LOOK_POS[4] = {
     MESH_BSP_POSITION_LORA_RESET, MESH_BSP_POSITION_LORA_CS, MESH_BSP_POSITION_I2C_SCL, MESH_BSP_POSITION_I2C_SDA,
 };
+
+/* J3's pins as kode_sys_exp_lend() names them, by position (position k is EXP_k on the Kode's
+ * schematic). Up to kode-sdk v0.1.5 it names them by position, 1 to 14. From v0.1.6 it names them by
+ * the IO printed beside each hole, the P4 GPIO behind it (KODE_SYS_EXP_IO_FIRST says which):
+ * EXP_1-EXP_7 are IO8-IO14, and EXP_8-EXP_14 are IO21, 19, 20, 17, 18, 15 and 16. kode_sys_exp_lend()
+ * answers the GPIOs in the order asked, so s.gpio[] stays indexed by position with both. */
+#if defined(KODE_SYS_EXP_IO_FIRST)
+_Static_assert((KODE_SYS_EXP_IO_FIRST == 8U) && (KODE_SYS_EXP_IO_LAST == 21U),
+               "J3 is IO8-IO21 on the Kode Dot: a header with other pins needs its own table here");
+static const uint8_t J3_PIN[J3_POSITIONS] = {
+    8U, 9U, 10U, 11U, 12U, 13U, 14U, 21U, 19U, 20U, 17U, 18U, 15U, 16U,
+};
+#else
+static const uint8_t J3_PIN[J3_POSITIONS] = {
+    1U, 2U, 3U, 4U, 5U, 6U, 7U, 8U, 9U, 10U, 11U, 12U, 13U, 14U,
+};
+#endif
+
+/** @brief The name kode_sys_exp_*() gives J3's position @p pos (1 to 14). */
+static uint8_t j3_pin(uint8_t pos)
+{
+    return J3_PIN[pos - 1U];
+}
 
 static uint16_t bit_of(uint8_t pos)
 {
@@ -527,19 +551,21 @@ static bool radio_sleep(void)
 static open_result_t module_open(void)
 {
     uint8_t pos[CORE_COUNT];
+    uint8_t pin[CORE_COUNT];
     uint8_t g[CORE_COUNT];
 
     for (uint8_t i = 0U; i < (uint8_t)CORE_COUNT; i++) {
         pos[i] = (uint8_t)(CORE_FIRST + i);
+        pin[i] = j3_pin(pos[i]);
     }
-    if (kode_sys_exp_lend(pos, CORE_COUNT, MESH_BSP_LOAN_TAG, g) != KODE_OK) {
+    if (kode_sys_exp_lend(pin, CORE_COUNT, MESH_BSP_LOAN_TAG, g) != KODE_OK) {
         busy_say("one of its radio and GNSS lines");
         return OPEN_BUSY;
     }
     for (uint8_t i = 0U; i < (uint8_t)CORE_COUNT; i++) {
         s.gpio[pos[i]] = g[i];
     }
-    uint8_t const pair[2] = { MESH_BSP_POSITION_I2C_SCL, MESH_BSP_POSITION_I2C_SDA };
+    uint8_t const pair[2] = { j3_pin(MESH_BSP_POSITION_I2C_SCL), j3_pin(MESH_BSP_POSITION_I2C_SDA) };
     uint8_t gp[2];
     if (kode_sys_exp_lend(pair, 2U, MESH_BSP_LOAN_PAIR, gp) != KODE_OK) {
         busy_say("its I2C pair");
@@ -696,7 +722,11 @@ static void look(uint32_t dt)
     s.look_ms = 0U;
 
     uint8_t g[sizeof(LOOK_POS)];
-    if (kode_sys_exp_lend(LOOK_POS, sizeof(LOOK_POS), MESH_LOAN_LOOK, g) != KODE_OK) {
+    uint8_t look_pin[sizeof(LOOK_POS)];
+    for (uint8_t i = 0U; i < (uint8_t)(sizeof(LOOK_POS)); i++) {
+        look_pin[i] = j3_pin(LOOK_POS[i]);
+    }
+    if (kode_sys_exp_lend(look_pin, sizeof(look_pin), MESH_LOAN_LOOK, g) != KODE_OK) {
         if (!s.core_busy_said) {
             KLOG_W(TAG, "the fingerprint lines are somebody else's (`ps` says whose): "
                         "no Mesh can be looked for");
@@ -2997,12 +3027,12 @@ kode_status_t mesh_aos_stop(void)
 
 uint8_t mesh_aos_header_position(uint8_t pos)
 {
-    /* v1 is upright only: a position is itself. A position outside J3's range
-     * is not the module's, present or not. */
-    if ((pos < 1U) || (pos > KODE_SYS_EXP_POS_MAX)) {
+    /* v1 is upright only: a line sits on its own position, and kode_sys_exp_*() calls it what
+     * J3_PIN says. A position outside J3's range is not the module's, present or not. */
+    if ((pos < 1U) || (pos > J3_POSITIONS)) {
         return 0U;
     }
-    return mesh_aos_present() ? pos : 0U;
+    return mesh_aos_present() ? j3_pin(pos) : 0U;
 }
 
 /**
