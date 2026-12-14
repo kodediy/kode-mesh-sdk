@@ -303,8 +303,8 @@ kode_status_t mesh_aos_end(void);
 kode_status_t mesh_aos_end_post(void);
 
 /**
- * @brief The J3 position of the module's line at upright position @p pos; 0
- *        while it is not there. This release recognises the module upright only.
+ * @brief The J3 pin of the module's line at upright position @p pos, as kode_sys_exp_*() names it
+ *        (see mesh_header_position()); 0 while it is not there. This release recognises the module upright only.
  */
 uint8_t mesh_aos_header_position(uint8_t pos);
 

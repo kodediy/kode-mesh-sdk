@@ -1,4 +1,4 @@
-version: "0.1.0"
+version: "0.1.1"
 description: "The Mesh module (KDMSH001) described: the header positions, the LR2021 and ME31GR02 facts, the radio's limits"
 url: "https://docs.kode.diy/modules/mesh"
 repository: "https://github.com/kodediy/kode-mesh-sdk.git"

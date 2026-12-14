@@ -566,9 +566,10 @@ bool mesh_sys_is_present(void);
 kode_status_t mesh_sys_status_read(mesh_status_t *out);
 
 /**
- * @brief The J3 position of the module's line at upright position @p pos.
+ * @brief The J3 pin of the module's line at upright position @p pos, as kode_sys_exp_*() names it
+ *        (see mesh_header_position()).
  * @param pos 1 to 14 (the header's position, upright).
- * @return The position; 0 while the module is not there or for @p pos out of range.
+ * @return The pin; 0 while the module is not there or for @p pos out of range.
  */
 uint8_t mesh_sys_header_position(uint8_t pos);
 

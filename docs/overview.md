@@ -184,7 +184,7 @@ The tree is kode-sdk's: one component per layer, each part in a folder of its ow
 | `tests/sanitize.cmake` | ASan and UBSan for the host suites, under `tools/host_tests.sh --sanitize`. |
 | `tools/` | `host_tests.sh`, `check_layers.sh` (thirteen rules), `check_ram.sh`, `check_example_pins.sh`, `set_version.sh` (one version everywhere, for a release), and the checks' own tests. `check_misra.sh` and `build_cppcheck.sh` are the maintainer's, as in kode-sdk: they compare against a baseline that is not in this repository. |
 
-The SDK builds with ESP-IDF v6.1 against kode-sdk v0.1.5. The components never pin kode-sdk: the app does.
+The SDK builds with ESP-IDF v6.1 against kode-sdk v0.1.6. The components never pin kode-sdk: the app does.
 
 ## The checks
 

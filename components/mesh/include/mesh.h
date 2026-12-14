@@ -193,7 +193,7 @@
  * may take it with mesh_i2c_lend() and drive its own bus, at its own risk. No other J3 line is free:
  * the module uses all fourteen positions, and while it is there the SDK holds every one it can drive,
  * so kode-sdk's kode_pin_*() and kode_sys_exp_*() refuse them (they are lent to "mesh"). mesh_header_position() says which J3
- * position one of the module's lines is on.
+ * pin one of the module's lines is on, as kode_sys_exp_*() names it.
  *
  * J3's SUPPLY. +3.3V_EXT's state when an app starts is not promised (kode-sdk's kode.h says so).
  * mesh_begin() asks it on - it needs CONFIG_KODEOS_RADIO=y, as the pin is the C5's - and learns
@@ -220,7 +220,7 @@ extern "C" {
 
 #define MESH_VERSION_MAJOR 0U /**< Major version of the Mesh SDK. */
 #define MESH_VERSION_MINOR 1U /**< Minor version of the Mesh SDK. */
-#define MESH_VERSION_PATCH 0U /**< Patch version of the Mesh SDK. */
+#define MESH_VERSION_PATCH 1U /**< Patch version of the Mesh SDK. */
 
 /* ---- Why a call was refused ------------------------------------------------------ */
 
@@ -301,9 +301,14 @@ bool mesh_status(mesh_status_t *out);
 bool mesh_stop(void);
 
 /**
- * @brief The J3 position of the module's line at upright position @p pos. Returns at once.
+ * @brief The J3 pin of the module's line at upright position @p pos, as kode_sys_exp_*() names it.
+ *        Returns at once.
+ *
+ * kode-sdk up to v0.1.5 names J3's pins by position, and this answers @p pos itself. From
+ * v0.1.6 it names them by the IO printed beside each hole, and this answers that IO:
+ * positions 1-7 are IO8-IO14, and 8-14 are IO21, 19, 20, 17, 18, 15 and 16.
  * @param pos 1 to 14.
- * @return The position; 0 while the module is not there or for @p pos out of range.
+ * @return The pin; 0 while the module is not there or for @p pos out of range.
  */
 uint8_t mesh_header_position(uint8_t pos);
 

@@ -6,7 +6,7 @@
 # tests/host_ao (.gitignore); delete it to fetch again.
 #
 # Sets KODE_SDK_VERSION and KODE_SDK_DIR.
-set(KODE_SDK_VERSION "v0.1.5")
+set(KODE_SDK_VERSION "v0.1.6")
 set(KODE_SDK_DIR "${CMAKE_CURRENT_LIST_DIR}/host_ao/kode-sdk-${KODE_SDK_VERSION}")
 if(NOT EXISTS "${KODE_SDK_DIR}/components/kode_sys/include/kode_sys.h")
     file(REMOVE_RECURSE "${KODE_SDK_DIR}")
